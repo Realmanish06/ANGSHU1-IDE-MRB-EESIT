@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0d13">
+  <title>Anshu1 IDE — Design without a bench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="nvidia-copilot.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row">
+        <a class="brand" href="#home"><span class="brand-mark"><i></i><i></i><i></i></span><span>anshu<span>1</span></span></a>
+        <button class="icon-button only-mobile" id="closeSidebar" aria-label="Close menu"><i data-lucide="x"></i></button>
+      </div>
+      <button class="new-project" id="newProject"><i data-lucide="plus"></i><span>New project</span><kbd>⌘ K</kbd></button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home"><i data-lucide="layout-dashboard"></i><span>Overview</span></button>
+        <button class="nav-item" data-view="simulator"><i data-lucide="circuit-board"></i><span>Simulator</span><b>β</b></button>
+        <button class="nav-item" data-view="assistant"><i data-lucide="sparkles"></i><span>IDE assistant</span></button>
+        <button class="nav-item" data-view="library"><i data-lucide="blocks"></i><span>Components</span></button>
+        <button class="nav-item" data-view="learn"><i data-lucide="graduation-cap"></i><span>Learning lab</span></button>
+      </nav>
+      <div class="sidebar-section">
+        <span class="section-label">RECENT PROJECTS</span>
+        <button class="recent-item open-project" data-project="Plant Monitor"><span class="project-dot teal"></span><span>Plant Monitor</span><i data-lucide="more-horizontal"></i></button>
+        <button class="recent-item open-project" data-project="ESP32 Weather Node"><span class="project-dot purple"></span><span>ESP32 Weather Node</span><i data-lucide="more-horizontal"></i></button>
+        <button class="recent-item open-project" data-project="Smart Door Lock"><span class="project-dot orange"></span><span>Smart Door Lock</span><i data-lucide="more-horizontal"></i></button>
+      </div>
+      <div class="sidebar-bottom">
+        <button class="nav-item" data-view="settings"><i data-lucide="settings-2"></i><span>Settings</span></button>
+        <button class="profile open-auth"><span class="avatar">AS</span><span class="profile-copy"><strong id="userName">Anshu Singh</strong><small>Personal workspace</small></span><i data-lucide="chevrons-up-down"></i></button>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button only-mobile" id="openSidebar" aria-label="Open menu"><i data-lucide="menu"></i></button>
+        <div class="breadcrumb" id="breadcrumb"><span>Workspace</span><i data-lucide="chevron-right"></i><strong>Overview</strong></div>
+        <div class="top-actions"><button class="credits"><span></span><strong>850</strong> simulation credits</button><button class="icon-button"><i data-lucide="bell"></i><em></em></button><button class="top-avatar open-auth">AS</button></div>
+      </header>
+
+      <section class="view active" id="home-view">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span></span> WORKSPACE / 29 NOV 2026</p>
+            <h1>Build what’s next,<br><em>before</em> the bench.</h1>
+            <p class="hero-text">An engineering workspace for simulating circuits, writing firmware, and solving embedded problems with an AI partner that understands the hardware.</p>
+            <div class="hero-actions"><button class="primary-button" id="startBuilding">Start building <i data-lucide="arrow-up-right"></i></button><button class="text-button" data-view="learn">Explore examples <i data-lucide="arrow-right"></i></button></div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="glow glow-one"></div><div class="glow glow-two"></div>
+            <div class="mini-board">
+              <div class="board-header"><span>LIVE CIRCUIT</span><i></i><i></i><i></i></div>
+              <div class="board-canvas">
+                <svg viewBox="0 0 430 235" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M50 164h62v-72h76m0 0h48v53h85" stroke="#28d7b4" stroke-width="2"/><path d="M112 164h55v35h120" stroke="#8d78ef" stroke-width="2"/><path d="M188 92v-38h122v30" stroke="#ecb04d" stroke-width="2"/>
+                  <circle cx="112" cy="164" r="5" fill="#28d7b4"/><circle cx="188" cy="92" r="5" fill="#ecb04d"/><circle cx="236" cy="145" r="5" fill="#28d7b4"/>
+                  <rect x="28" y="134" width="47" height="60" rx="8" fill="#1b2530" stroke="#52616e"/><text x="36" y="161" fill="#c5d0d8" font-size="9" font-family="monospace">ESP32</text><text x="37" y="177" fill="#82929e" font-size="8" font-family="monospace">DEVKIT</text>
+                  <rect x="168" y="68" width="40" height="48" rx="7" fill="#202935" stroke="#687783"/><rect x="217" y="126" width="38" height="38" rx="19" fill="#f0bd58" opacity=".2"/><circle cx="236" cy="145" r="10" fill="#ffe39b"/>
+                  <rect x="313" y="116" width="62" height="47" rx="5" fill="#1a2530" stroke="#657580"/><text x="322" y="144" fill="#79f0d4" font-size="9" font-family="monospace">28.4°C</text>
+                </svg>
+              </div>
+              <div class="board-footer"><span><b></b> RUNNING</span><span>3.3V · 25mA</span></div>
+            </div>
+            <div class="float-tag tag-one"><i data-lucide="activity"></i> Simulation passed</div><div class="float-tag tag-two"><i data-lucide="cpu"></i> ESP32-S3</div>
+          </div>
+        </div>
+        <div class="dashboard-row">
+          <section class="projects-panel panel">
+            <div class="panel-heading"><div><span class="eyebrow">YOUR WORK</span><h2>Continue building</h2></div><button class="small-action" data-view="simulator">View all <i data-lucide="arrow-up-right"></i></button></div>
+            <div class="project-cards">
+              <button class="project-card open-project" data-project="Plant Monitor"><div class="card-top"><span class="chip-chip">IoT</span><i data-lucide="more-horizontal"></i></div><div class="plant-thumb"><i data-lucide="sprout"></i><span class="signal s1"></span><span class="signal s2"></span><span class="signal s3"></span></div><h3>Plant Monitor</h3><p>ESP32 · DHT22 · OLED</p><div class="card-footer"><span class="avatar tiny">AS</span><small>Edited 2h ago</small><b>72%</b></div></button>
+              <button class="project-card open-project" data-project="ESP32 Weather Node"><div class="card-top"><span class="chip-chip violet">SENSOR</span><i data-lucide="more-horizontal"></i></div><div class="weather-thumb"><i data-lucide="cloud-sun"></i><span>26°</span><div class="chart-lines"><i></i><i></i><i></i><i></i></div></div><h3>ESP32 Weather Node</h3><p>ESP32 · BME280 · Wi-Fi</p><div class="card-footer"><span class="avatar tiny">AS</span><small>Edited yesterday</small><b>48%</b></div></button>
+              <button class="project-card new-card" id="newProjectCard"><span><i data-lucide="plus"></i></span><h3>Start a project</h3><p>From a blank board or a template</p></button>
+            </div>
+          </section>
+          <section class="activity-panel panel">
+            <div class="panel-heading"><div><span class="eyebrow">AT A GLANCE</span><h2>Lab activity</h2></div><button class="icon-button"><i data-lucide="more-horizontal"></i></button></div>
+            <div class="stats"><div><strong>12</strong><span>projects</span></div><div><strong>48h</strong><span>simulated</span></div><div><strong>93%</strong><span>pass rate</span></div></div>
+            <div class="activity-feed"><div><span class="feed-icon mint"><i data-lucide="check"></i></span><p><strong>Plant Monitor</strong> passed checks<small>2 hours ago</small></p></div><div><span class="feed-icon orange"><i data-lucide="sparkles"></i></span><p>AI optimized your <strong>power draw</strong><small>Yesterday</small></p></div></div>
+          </section>
+        </div>
+        <section class="prompt-panel">
+          <div><span class="eyebrow"><span></span> ANSHU1 ASSISTANT</span><h2>What are you working on?</h2></div>
+          <div class="prompt-options"><button data-prompt="Help me debug my ESP32 Wi-Fi connection."><i data-lucide="wifi"></i><span>Debug a connection</span><i data-lucide="arrow-up-right"></i></button><button data-prompt="Design a low-power temperature logger using ESP32."><i data-lucide="battery-charging"></i><span>Design a circuit</span><i data-lucide="arrow-up-right"></i></button><button data-prompt="Explain I2C pull-up resistors simply."><i data-lucide="book-open"></i><span>Learn a concept</span><i data-lucide="arrow-up-right"></i></button></div>
+        </section>
+      </section>
+
+      <section class="view" id="simulator-view">
+        <div class="workspace-top"><div><div class="workspace-title"><span class="board-dot"></span><h1 id="projectTitle">Plant Monitor</h1><button class="icon-button"><i data-lucide="pencil"></i></button></div><p>Autosaved just now · <span>ESP32 DevKit V1</span></p></div><div class="workspace-actions"><button class="toolbar-button"><i data-lucide="share-2"></i><span>Share</span></button><button class="toolbar-button" id="saveProject"><i data-lucide="save"></i><span>Save</span></button><button class="run-button" id="runSimulation"><i data-lucide="play"></i><span>Run</span></button></div></div>
+        <div class="simulator-layout">
+          <aside class="component-drawer">
+            <div class="drawer-heading"><strong>Components</strong><button class="icon-button"><i data-lucide="sliders-horizontal"></i></button></div>
+            <label class="component-search"><i data-lucide="search"></i><input id="componentSearch" placeholder="Search components"></label>
+            <div class="component-categories"><button class="component-cat active">All</button><button class="component-cat">Basics</button><button class="component-cat">ICs</button><button class="component-cat">Sensors</button></div>
+            <div class="parts-list">
+              <button class="part" data-part="ESP32 DevKit"><span class="part-icon board"><i data-lucide="microchip"></i></span><span><strong>ESP32 DevKit</strong><small>Microcontroller</small></span><i data-lucide="plus"></i></button>
+              <button class="part" data-part="LED"><span class="part-icon led"><i data-lucide="lightbulb"></i></span><span><strong>LED</strong><small>Output</small></span><i data-lucide="plus"></i></button>
+              <button class="part" data-part="220Ω Resistor"><span class="part-icon resistor"><i data-lucide="zap"></i></span><span><strong>220Ω Resistor</strong><small>Passive</small></span><i data-lucide="plus"></i></button>
+              <button class="part" data-part="DHT22"><span class="part-icon sensor"><i data-lucide="thermometer-sun"></i></span><span><strong>DHT22</strong><small>Temperature</small></span><i data-lucide="plus"></i></button>
+              <button class="part" data-part="0.96 OLED"><span class="part-icon display"><i data-lucide="panel-top"></i></span><span><strong>0.96 OLED</strong><small>Display</small></span><i data-lucide="plus"></i></button>
+              <button class="part" data-part="Push Button"><span class="part-icon button"><i data-lucide="circle-dot"></i></span><span><strong>Push Button</strong><small>Input</small></span><i data-lucide="plus"></i></button>
+            </div>
+            <button class="browse-library" data-view="library"><i data-lucide="layers-3"></i> Browse 10,000+ parts</button>
+          </aside>
+          <section class="board-area">
+            <div class="canvas-toolbar"><div><button class="canvas-tool active"><i data-lucide="mouse-pointer-2"></i></button><button class="canvas-tool"><i data-lucide="git-fork"></i></button><button class="canvas-tool"><i data-lucide="cable"></i></button></div><div><button class="canvas-tool"><i data-lucide="undo-2"></i></button><button class="canvas-tool"><i data-lucide="redo-2"></i></button><button class="canvas-tool"><i data-lucide="zoom-out"></i></button><span>100%</span><button class="canvas-tool"><i data-lucide="zoom-in"></i></button></div></div>
+            <div class="circuit-canvas">
+              <div class="wire wire-a"></div><div class="wire wire-b"></div><div class="wire wire-c"></div><div class="wire-dot dot-a"></div><div class="wire-dot dot-b"></div><div class="wire-dot dot-c"></div>
+              <div class="sim-component esp32"><div class="component-label">U1 · ESP32 DevKit</div><div class="esp-body"><b>ESP32</b><span>WiFi · BT</span><i></i><i></i><i></i><i></i></div></div>
+              <div class="sim-component dht"><div class="component-label">S1 · DHT22</div><div class="dht-body"><i></i><span>DHT22</span></div></div>
+              <div class="sim-component oled"><div class="component-label">D1 · 0.96 OLED</div><div class="oled-body"><span id="oledValue">24.8°C</span><small>HUM 62%</small></div></div>
+              <div class="sim-component resistor"><div class="component-label">R1 · 220Ω</div><div class="resistor-body"><i></i><b></b><i></i></div></div>
+              <div class="sim-component led-component"><div class="component-label">LED1 · STATUS</div><div class="led-body" id="ledLight"></div><span class="led-pin p1"></span><span class="led-pin p2"></span></div>
+              <div class="board-hint"><i data-lucide="hand"></i> Drag components to arrange your circuit</div><div class="add-pop" id="addPop">Added <strong id="addedPart">component</strong> to your board</div>
+            </div>
+            <div class="serial-console"><div class="console-tabs"><button class="active">Serial monitor</button><button>Problems <span>0</span></button><button>Build output</button><div class="console-spacer"></div><button class="clear-console"><i data-lucide="trash-2"></i> Clear</button></div><pre id="consoleOutput"><span>11:42:05</span>  Connecting to Wi-Fi...<br><span>11:42:06</span>  Connected. IP: 192.168.1.42<br><span>11:42:07</span>  <b>Sensor ready</b> · temperature: 24.8°C · humidity: 62%</pre></div>
+          </section>
+          <aside class="inspector">
+            <div class="inspector-header"><div><span class="eyebrow">INSPECTOR</span><h3>ESP32 DevKit</h3></div><button class="icon-button"><i data-lucide="x"></i></button></div>
+            <div class="pin-visual"><div class="chip-center">ESP<br>32</div><span>3V3</span><span>GND</span><span>GPIO 2</span><span>GPIO 4</span><span>GPIO 21</span><span>GPIO 22</span></div>
+            <div class="property-group"><label>Board</label><div class="select-like">ESP32 DevKit V1 <i data-lucide="chevron-down"></i></div></div>
+            <div class="property-group"><label>Clock speed</label><div class="segmented"><button class="active">240 MHz</button><button>160 MHz</button></div></div>
+            <div class="property-group"><label>Network</label><div class="property-line"><span>Wi-Fi</span><button class="switch on" aria-label="Wi-Fi enabled"></button></div></div>
+            <button class="secondary-wide" data-view="assistant"><i data-lucide="sparkles"></i> Ask AI about this board</button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="assistant-view">
+        <div class="assistant-layout">
+          <aside class="chat-list"><button class="new-chat" id="newChat"><i data-lucide="square-pen"></i> New conversation</button><label class="chat-search"><i data-lucide="search"></i><input placeholder="Search chats"></label><p class="section-label">TODAY</p><button class="chat-history active"><i data-lucide="message-square"></i><span>Plant monitor firmware</span><i data-lucide="more-horizontal"></i></button><button class="chat-history"><i data-lucide="message-square"></i><span>ESP-NOW range issue</span><i data-lucide="more-horizontal"></i></button><p class="section-label">YESTERDAY</p><button class="chat-history"><i data-lucide="message-square"></i><span>I2C bus troubleshooting</span><i data-lucide="more-horizontal"></i></button></aside>
+          <section class="chat-main">
+            <header class="assistant-header"><div><span class="assistant-orb"><i data-lucide="sparkles"></i></span><div><h2>Anshu1 Copilot</h2><p><span></span> Personal embedded assistant · NVIDIA NIM</p></div></div><div><span class="model-badge"><i data-lucide="cpu"></i> Nemotron 3.5</span><button class="toolbar-button"><i data-lucide="share-2"></i><span>Share</span></button><button class="toolbar-button"><i data-lucide="more-horizontal"></i></button></div></header>
+            <div class="chat-thread" id="chatThread">
+              <div class="message assistant-message"><span class="assistant-orb small"><i data-lucide="sparkles"></i></span><div class="message-content"><p>Hey Anshu — I’m your personal electronics copilot. I can see your <strong>Plant Monitor</strong> project, explain decisions simply, and keep your pin map, firmware, and circuit context together.</p><div class="suggestion-row"><button data-prompt="Review my current circuit and identify improvements.">Review my circuit</button><button data-prompt="Write ESP32 code to read DHT22 and update OLED.">Write the firmware</button><button data-prompt="How can I reduce the power usage of this circuit?">Reduce power draw</button></div></div></div>
+              <div class="message user-message"><div class="message-content"><p>Can you write the firmware for the DHT22 and OLED display?</p></div><span class="avatar">AS</span></div>
+              <div class="message assistant-message"><span class="assistant-orb small"><i data-lucide="sparkles"></i></span><div class="message-content"><p>Absolutely. I’ve mapped your DHT22 data pin to <strong>GPIO 4</strong> and the OLED to the standard I²C pins (<strong>SDA 21</strong>, <strong>SCL 22</strong>).</p><div class="code-card"><div class="code-top"><span><i data-lucide="braces"></i> plant_monitor.ino</span><button class="copy-code"><i data-lucide="copy"></i> Copy</button></div><pre><code><span class="code-purple">#include</span> &lt;DHT.h&gt;<br><span class="code-purple">#include</span> &lt;Adafruit_SSD1306.h&gt;<br><br><span class="code-teal">#define</span> DHTPIN 4<br>DHT dht(DHTPIN, DHT22);<br><br><span class="code-purple">void</span> <span class="code-yellow">setup</span>() {<br>  dht.begin();<br>  display.begin(SSD1306_SWITCHCAPVCC, 0x3C);<br>}</code></pre><div class="code-bottom"><span><i data-lucide="check"></i> Compatible with your board</span><button id="sendToSimulator">Send to simulator <i data-lucide="arrow-up-right"></i></button></div></div><p>I can add Wi-Fi publishing or a low-power sleep cycle next. Which direction should we take?</p></div></div>
+            </div>
+            <div class="composer-wrap"><div class="composer"><textarea id="chatInput" rows="1" placeholder="Ask about your circuit, firmware, or an engineering concept..."></textarea><div class="composer-actions"><button class="attachment"><i data-lucide="paperclip"></i></button><button class="context-chip"><i data-lucide="circuit-board"></i> Plant Monitor <i data-lucide="chevron-down"></i></button><span class="composer-spacer"></span><button class="send-chat" id="sendChat"><i data-lucide="arrow-up"></i></button></div></div><p>AI can make mistakes. Verify pin mappings and electrical constraints before building.</p></div>
+          </section>
+          <aside class="context-panel"><div class="context-heading"><span class="eyebrow">PROJECT CONTEXT</span><button class="icon-button"><i data-lucide="x"></i></button></div><div class="context-project"><div class="context-project-thumb"><i data-lucide="sprout"></i></div><div><h3>Plant Monitor</h3><p>ESP32 · 5 components</p></div></div><div class="context-group"><label>YOUR PERSONAL COPILOT</label><div class="copilot-profile"><span class="assistant-orb small"><i data-lucide="sparkles"></i></span><p>Knows your active board and explains each hardware choice in practical steps.</p></div></div><div class="context-group"><label>CIRCUIT STATUS</label><div class="status-good"><i data-lucide="circle-check"></i><div><strong>All checks passed</strong><small>No electrical conflicts found</small></div></div></div><div class="context-group"><label>CONNECTED PARTS</label><div class="context-parts"><span>ESP32 DevKit</span><span>DHT22</span><span>0.96 OLED</span><span>LED</span><span>220Ω Resistor</span></div></div><button class="secondary-wide" data-view="simulator"><i data-lucide="circuit-board"></i> Open in simulator</button></aside>
+        </div>
+      </section>
+
+      <section class="view" id="library-view"><div class="simple-view"><div class="simple-hero"><span class="eyebrow">COMPONENT LIBRARY</span><h1>Every part has a place.</h1><p>Search a growing library of ready-to-simulate boards, sensors, ICs and passive components.</p><label class="big-search"><i data-lucide="search"></i><input placeholder="Search ESP32, MPU6050, transistor..."></label></div><div class="library-grid"><article><span class="part-icon board"><i data-lucide="microchip"></i></span><h3>Microcontrollers</h3><p>ESP, Arduino, STM32, Raspberry Pi</p><b>2,480 parts</b></article><article><span class="part-icon sensor"><i data-lucide="waves"></i></span><h3>Sensors</h3><p>Motion, environment, distance, gas</p><b>3,120 parts</b></article><article><span class="part-icon display"><i data-lucide="panel-top"></i></span><h3>Displays</h3><p>OLED, LCD, e-paper, LED matrix</p><b>842 parts</b></article><article><span class="part-icon resistor"><i data-lucide="zap"></i></span><h3>Basics</h3><p>Resistors, capacitors, diodes, power</p><b>4,700 parts</b></article></div></div></section>
+      <section class="view" id="learn-view"><div class="simple-view"><div class="simple-hero learn-hero"><span class="eyebrow">LEARNING LAB</span><h1>Start with something<br><em>that works.</em></h1><p>Open a ready-made project, understand how it is wired, then make it your own.</p></div><div class="example-grid"><article class="example-card"><div class="example-visual purple-bg"><i data-lucide="cloud-sun"></i><span>26°</span></div><span>BEGINNER · 30 MIN</span><h3>Wi-Fi Weather Station</h3><p>Read local sensor data and publish it to a small dashboard.</p><button class="open-project" data-project="Wi-Fi Weather Station">Open project <i data-lucide="arrow-up-right"></i></button></article><article class="example-card"><div class="example-visual green-bg"><i data-lucide="sprout"></i><div class="soil-lines"></div></div><span>INTERMEDIATE · 45 MIN</span><h3>Plant Health Monitor</h3><p>Detect soil moisture and alert yourself when your plant needs water.</p><button class="open-project" data-project="Plant Health Monitor">Open project <i data-lucide="arrow-up-right"></i></button></article><article class="example-card"><div class="example-visual orange-bg"><i data-lucide="lock-keyhole"></i><div class="key-dots">• • • •</div></div><span>INTERMEDIATE · 60 MIN</span><h3>Smart Door Lock</h3><p>Build a keypad-powered access system with an OLED display.</p><button class="open-project" data-project="Smart Door Lock">Open project <i data-lucide="arrow-up-right"></i></button></article></div></div></section>
+      <section class="view" id="settings-view"><div class="simple-view settings-view"><span class="eyebrow">WORKSPACE SETTINGS</span><h1>Keep your lab in tune.</h1><div class="setting-list"><div><span class="settings-icon"><i data-lucide="cpu"></i></span><div><h3>AI engine</h3><p>NVIDIA NIM / Nemotron is managed securely by the workspace owner. There are no user API settings.</p></div><span class="setting-status"><i data-lucide="shield-check"></i> Server managed</span></div><div><span class="settings-icon"><i data-lucide="database"></i></span><div><h3>Project storage</h3><p>Demo projects and chat history are saved locally in this browser.</p></div><button class="toolbar-button" id="clearLocalData">Clear local data</button></div><div><span class="settings-icon"><i data-lucide="palette"></i></span><div><h3>Appearance</h3><p>Deep graphite is selected to keep circuit details comfortable to inspect.</p></div><button class="toolbar-button">Dark <i data-lucide="chevron-down"></i></button></div></div></div></section>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="projectModal"><section class="modal"><button class="modal-close" data-close-modal><i data-lucide="x"></i></button><span class="eyebrow">NEW PROJECT</span><h2>What are we making?</h2><p>Give your project a name. You can begin with a clean ESP32 board, then add components as you go.</p><label>PROJECT NAME<input id="newProjectName" value="Untitled IoT Project"></label><div class="template-options"><button class="template-choice active"><i data-lucide="microchip"></i><span><strong>ESP32 starter</strong><small>Wi-Fi-enabled board</small></span><i data-lucide="check"></i></button><button class="template-choice"><i data-lucide="circuit-board"></i><span><strong>Blank circuit</strong><small>Start without a board</small></span></button></div><button class="primary-button full" id="createProject">Create project <i data-lucide="arrow-right"></i></button></section></div>
+  <div class="modal-backdrop" id="authModal"><section class="modal auth-modal"><button class="modal-close" data-close-modal><i data-lucide="x"></i></button><a class="brand"><span class="brand-mark"><i></i><i></i><i></i></span><span>anshu<span>1</span></span></a><span class="eyebrow">YOUR ENGINEERING WORKSPACE</span><h2>Welcome back.</h2><p>Sign in to keep your circuits, firmware and conversations in one place.</p><label>EMAIL<input type="email" id="authEmail" value="anshu@workspace.dev"></label><label>PASSWORD<input type="password" id="authPassword" value="DemoPassword"></label><button class="primary-button full" id="loginButton">Continue <i data-lucide="arrow-right"></i></button><p class="auth-note">This is a front-end demo. Add Supabase Auth before going live.</p></section></div>
+  <div class="toast" id="toast"><i data-lucide="circle-check"></i><span id="toastText">Project saved</span></div>
+  <script src="api-config.js"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
